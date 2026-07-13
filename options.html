@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitbucket PR Monitor — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm12 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 15a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M6 9v6M18 9c0 3-2 5-5 5.5L9 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Bitbucket PR Monitor
+      </div>
+      <span class="subtitle">Settings</span>
+    </header>
+
+    <main>
+      <!-- Connection -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Connection
+        </h2>
+
+        <label class="field">
+          <span class="label">Bitbucket Server URL</span>
+          <input id="base-url" type="url" placeholder="https://bitbucket.yourcompany.com" autocomplete="off" spellcheck="false" />
+          <span class="hint">No trailing slash. E.g. https://bitbucket.corp.com</span>
+        </label>
+
+        <label class="field">
+          <span class="label">Personal Access Token</span>
+          <div class="input-wrap">
+            <input id="token" type="password" placeholder="Your personal access token" autocomplete="off" />
+            <button id="btn-toggle-token" class="toggle-btn" type="button" title="Show/hide token">
+              <svg id="eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="eye-hide" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <span class="hint">
+            Generate it at: <em>Profile → Settings → Access Token</em>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="label">Your Bitbucket username</span>
+          <input id="username" type="text" placeholder="e.g. john.doe" autocomplete="off" spellcheck="false" />
+          <span class="hint">Used to identify PRs awaiting your review (badge count). Leave empty to count all PRs where you are a reviewer.</span>
+        </label>
+
+        <label class="field">
+          <span class="label">Team members' usernames</span>
+          <textarea id="team-members" rows="3" placeholder="e.g. jane.doe, mark.smith" spellcheck="false"></textarea>
+          <span class="hint">Comma or newline separated. PRs authored by these people will be highlighted in the popup.</span>
+        </label>
+
+        <div class="row">
+          <button id="btn-test" class="btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Test connection &amp; load projects
+          </button>
+          <div id="connection-status" class="status-msg"></div>
+        </div>
+      </section>
+
+      <!-- Project selection -->
+      <section class="card" id="projects-section" style="display:none">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
+          </svg>
+          Projects to monitor
+        </h2>
+        <p class="hint" style="margin-bottom:12px">Select the projects whose PRs you want to see. If none are selected, all PRs you participate in will be shown.</p>
+
+        <div class="toolbar">
+          <button id="btn-select-all" class="btn-link">Select all</button>
+          <button id="btn-deselect-all" class="btn-link">Deselect all</button>
+          <input id="project-search" type="text" placeholder="Filter projects..." class="search-input" />
+        </div>
+
+        <div id="projects-list" class="projects-list">
+          <div class="loading-projects">
+            <div class="mini-spinner"></div> Loading projects...
+          </div>
+        </div>
+      </section>
+
+      <!-- Preferences -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Preferences
+        </h2>
+
+        <label class="field">
+          <span class="label">Refresh interval</span>
+          <select id="refresh-interval">
+            <option value="2">Every 2 minutes</option>
+            <option value="5" selected>Every 5 minutes</option>
+            <option value="10">Every 10 minutes</option>
+            <option value="15">Every 15 minutes</option>
+            <option value="30">Every 30 minutes</option>
+          </select>
+        </label>
+      </section>
+    </main>
+
+    <footer>
+      <div id="save-status" class="save-status"></div>
+      <button id="btn-save" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save settings
+      </button>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

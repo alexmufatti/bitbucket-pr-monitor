@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head><title>Export Icon</title></head>
+<body style="background:#333;display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px;font-family:sans-serif">
+  <canvas id="canvas" width="128" height="128" style="border-radius:22px"></canvas>
+  <button id="btn" style="padding:10px 20px;font-size:14px;cursor:pointer">Download icon128.png</button>
+  <script>
+    const svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="22" fill="#0747A6"/>
+  <line x1="38" y1="34" x2="38" y2="94" stroke="#4C9AFF" stroke-width="6" stroke-linecap="round"/>
+  <line x1="38" y1="52" x2="90" y2="76" stroke="#4C9AFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="38" cy="34" r="10" fill="#4C9AFF"/>
+  <circle cx="38" cy="94" r="10" fill="#4C9AFF"/>
+  <circle cx="90" cy="76" r="10" fill="#FFFFFF"/>
+  <polyline points="83,76 88,82 97,70" fill="none" stroke="#0747A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+    const blob = new Blob([svgString], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const img = new Image(128, 128);
+    img.onload = () => {
+      ctx.drawImage(img, 0, 0, 128, 128);
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+
+    document.getElementById('btn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = 'icon128.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+  </script>
+</body>
+</html>

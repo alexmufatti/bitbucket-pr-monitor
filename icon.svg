@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Background -->
+  <rect width="128" height="128" rx="22" fill="#0747A6"/>
+
+  <!-- Branch line: vertical left -->
+  <line x1="38" y1="34" x2="38" y2="94" stroke="#4C9AFF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Branch line: angled to right node -->
+  <line x1="38" y1="52" x2="90" y2="76" stroke="#4C9AFF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Source node (top-left) -->
+  <circle cx="38" cy="34" r="10" fill="#4C9AFF"/>
+
+  <!-- Base node (bottom-left) -->
+  <circle cx="38" cy="94" r="10" fill="#4C9AFF"/>
+
+  <!-- Feature branch node (right) -->
+  <circle cx="90" cy="76" r="10" fill="#FFFFFF"/>
+
+  <!-- Checkmark inside right node -->
+  <polyline points="83,76 88,82 97,70" fill="none" stroke="#0747A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- PR arrow head (pointing into base node from right node) -->
+  <line x1="90" y1="76" x2="46" y2="90" stroke="#4C9AFF" stroke-width="0" stroke-linecap="round"/>
+</svg>

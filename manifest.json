@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Bitbucket PR Monitor",
+  "version": "1.1.1",
+  "description": "Monitor open Pull Requests on Bitbucket Server",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Bitbucket PR Monitor"
+  },
+  "options_page": "options.html"
+}
